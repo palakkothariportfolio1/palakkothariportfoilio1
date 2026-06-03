@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Palak Kothari — Brand & Marketing Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#fdf9f5;color:#1a1410;overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ===== CUSTOM CURSOR ===== */
+#dot{width:8px;height:8px;background:#c97b84;border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+#ring{width:32px;height:32px;border:1.5px solid #c97b84;border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .18s,height .18s}
+body.hovering #dot{width:14px;height:14px;background:#e8904a}
+body.hovering #ring{width:44px;height:44px;opacity:.3}
+
+/* ===== TOKENS ===== */
+:root{
+  --cream:#fdf9f5;
+  --white:#ffffff;
+  --rose:#f5c2cc;
+  --rose-mid:#e8939f;
+  --rose-deep:#c97b84;
+  --peach:#fad8b8;
+  --peach-mid:#f0a96e;
+  --butter:#faedb8;
+  --butter-mid:#e8c94a;
+  --sage:#c4dac4;
+  --sage-mid:#7db088;
+  --lav:#dad0f0;
+  --lav-mid:#9880d0;
+  --sky:#bcd8f0;
+  --sky-mid:#5898c8;
+  --ink:#1a1410;
+  --ink-soft:#3d3028;
+  --mid:#7a6e64;
+  --light-border:rgba(26,20,16,.06);
+  --sh-soft:0 2px 20px rgba(26,20,16,.06);
+  --sh-med:0 8px 40px rgba(26,20,16,.10);
+  --sh-strong:0 20px 70px rgba(26,20,16,.15);
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 52px;
+  background:rgba(253,249,245,.92);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,box-shadow .3s;
+}
+nav.scrolled{border-color:var(--light-border);box-shadow:var(--sh-soft)}
+.nav-logo{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:1.2rem;font-style:italic;
+  color:var(--ink);letter-spacing:.01em;
+}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{
+  font-size:.7rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--mid);padding:7px 13px;border-radius:40px;
+  transition:background .2s,color .2s;cursor:none;
+}
+.nav-links a:hover,.nav-links a.active{background:var(--rose);color:var(--ink)}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;padding-top:64px}
+.page.active{display:block}
+
+/* ===== TYPOGRAPHY HELPERS ===== */
+.serif-display{font-family:'DM Serif Display',Georgia,serif;line-height:1.04;letter-spacing:-.01em}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.67rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:18px;
+}
+.eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:currentColor}
+.lead{font-size:1.05rem;line-height:1.8;color:var(--mid);max-width:560px}
+.body-copy{font-size:.9rem;line-height:1.8;color:var(--mid)}
+.serif-italic{font-family:'DM Serif Display',Georgia,serif;font-style:italic}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:13px 26px;border-radius:40px;border:none;
+  transition:transform .2s,box-shadow .2s;cursor:none;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh-med)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-rose{background:var(--rose);color:var(--ink)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid rgba(26,20,16,.25)}
+.btn-outline:hover{background:var(--ink);color:var(--cream)}
+.btn-white{background:var(--white);color:var(--ink)}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--white);border-radius:20px;padding:32px 28px;
+  box-shadow:var(--sh-soft);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh-strong)}
+.card-top-bar{position:absolute;top:0;left:0;right:0;height:4px;border-radius:20px 20px 0 0}
+
+/* ===== TAGS ===== */
+.tag{
+  display:inline-block;font-size:.63rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;
+  padding:5px 12px;border-radius:40px;margin:3px 2px;
+}
+.t-rose{background:var(--rose);color:var(--ink)}
+.t-peach{background:var(--peach);color:var(--ink)}
+.t-butter{background:var(--butter);color:var(--ink)}
+.t-sage{background:var(--sage);color:var(--ink)}
+.t-lav{background:var(--lav);color:var(--ink)}
+.t-sky{background:var(--sky);color:var(--ink)}
+
+/* ===== PHOTO PLACEHOLDER ===== */
+.photo-slot{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+}
+.photo-slot .ps-icon{opacity:.22}
+.photo-slot .ps-label{
+  font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mid);opacity:.55;
+}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* ===== SECTION HELPERS ===== */
+.section{padding:88px 52px;position:relative;overflow:hidden}
+.section-inner{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center}
+.two-col.flip{direction:rtl}.two-col.flip>*{direction:ltr}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+/* ===== DECORATIVE BG SHAPES ===== */
+.bg-blob{position:absolute;border-radius:60% 40% 70% 30%/50% 60% 40% 70%;pointer-events:none;z-index:0}
+
+/* ===== STAT CALLOUT ===== */
+.stat-big{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2.4rem,4.5vw,4rem);font-weight:400;line-height:1}
+.stat-label{font-size:.8rem;color:var(--mid);line-height:1.5;margin-top:4px}
+
+/* ===== VIDEO / MEDIA CARD ===== */
+.media-card{
+  border-radius:22px;overflow:hidden;box-shadow:var(--sh-strong);
+  position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.play-circle{
+  width:64px;height:64px;background:rgba(255,255,255,.92);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  box-shadow:var(--sh-med);transition:transform .2s;flex-shrink:0;
+}
+.media-card:hover .play-circle{transform:scale(1.1)}
+.yt-link{
+  font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);text-decoration:underline;cursor:none;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer-cta{
+  background:var(--cream);padding:96px 52px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.footer-cta::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 480px 380px at 15% 50%,var(--lav) 0%,transparent 65%),
+    radial-gradient(ellipse 400px 340px at 85% 50%,var(--peach) 0%,transparent 65%);
+  opacity:.38;z-index:0;
+}
+.footer-cta-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.footer-cta .big-heading{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:clamp(2.4rem,5vw,4.2rem);
+  line-height:1.06;letter-spacing:-.01em;margin-bottom:16px;
+}
+.footer-cta .big-heading em{font-style:italic;color:var(--rose-deep)}
+.footer-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:36px 0 24px}
+.footer-contact{font-size:.76rem;color:var(--mid);letter-spacing:.05em}
+.footer-bar{
+  background:var(--ink);padding:22px 52px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bar p{font-size:.68rem;color:rgba(253,249,245,.3);letter-spacing:.06em}
+.footer-bar a{color:rgba(253,249,245,.45);transition:color .2s}
+.footer-bar a:hover{color:var(--rose)}
+
+/* ==========================================
+   HOME — HERO
+   ========================================== */
+#home-hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  background:var(--cream);
+  align-items:stretch;
+  position:relative;overflow:hidden;
+}
+#home-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 680px 580px at 95% 5%, var(--rose) 0%, transparent 68%),
+    radial-gradient(ellipse 460px 460px at 5% 85%, var(--lav) 0%, transparent 68%),
+    radial-gradient(ellipse 360px 360px at 55% 62%, var(--peach) 0%, transparent 62%);
+  opacity:.45;z-index:0;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:108px 60px 80px;z-index:2;position:relative;
+}
+.hero-left .serif-display{font-size:clamp(3.2rem,5.5vw,5.8rem)}
+.hero-left .serif-display em{font-style:italic;color:var(--rose-deep)}
+.hero-right{position:relative;z-index:1;padding:72px 48px 72px 0}
+.hero-photo-wrap{
+  height:100%;border-radius:28px;overflow:hidden;
+  box-shadow:var(--sh-strong);position:relative;
+}
+.hero-badge{
+  position:absolute;bottom:52px;left:-16px;
+  background:var(--white);border-radius:16px;padding:14px 20px;
+  box-shadow:var(--sh-strong);z-index:3;max-width:210px;
+  animation:float 5s ease-in-out infinite;
+}
+.hero-badge .hb-label{font-size:.57rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mid);margin-bottom:3px}
+.hero-badge .hb-val{font-size:.86rem;font-weight:600;line-height:1.3;color:var(--ink)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* decorative star shapes */
+.star-deco{
+  position:absolute;pointer-events:none;z-index:1;
+  font-size:1.6rem;opacity:.25;
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ==========================================
+   HOME — PHILOSOPHY
+   ========================================== */
+#home-philosophy{background:var(--white)}
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.phil-card{
+  border-radius:22px;padding:36px 28px;
+  transition:transform .25s,box-shadow .25s;
+}
+.phil-card:hover{transform:translateY(-5px);box-shadow:var(--sh-med)}
+.phil-icon{font-size:2rem;margin-bottom:16px;display:block}
+.phil-title{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:1.3rem;font-weight:400;margin-bottom:10px;
+}
+
+/* ==========================================
+   HOME — AWARD
+   ========================================== */
+#home-award{background:var(--rose)}
+.award-quote{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:1.35rem;font-style:italic;
+  line-height:1.65;color:var(--ink-soft);
+  padding-left:18px;border-left:3px solid var(--rose-deep);
+  margin:20px 0 30px;
+}
+.award-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.award-badge{
+  background:var(--white);border-radius:12px;padding:10px 16px;
+  box-shadow:var(--sh-soft);
+}
+.ab-label{font-size:.57rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mid);margin-bottom:3px}
+.ab-val{font-size:.82rem;font-weight:600;color:var(--ink)}
+
+/* ==========================================
+   HOME — WORK TEASER
+   ========================================== */
+#home-teaser{background:var(--cream)}
+.teaser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.teaser-card{
+  background:var(--white);border-radius:22px;overflow:hidden;
+  box-shadow:var(--sh-soft);cursor:none;
+  transition:transform .25s,box-shadow .25s;
+}
+.teaser-card:hover{transform:translateY(-6px);box-shadow:var(--sh-strong)}
+.tc-thumb{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;position:relative;overflow:hidden;
+}
+.tc-body{padding:26px 26px 30px}
+.tc-title{font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;margin-bottom:9px}
+.tc-desc{font-size:.83rem;color:var(--mid);line-height:1.65;margin-bottom:16px}
+.tc-arrow{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+
+/* ==========================================
+   CAMPAIGNS
+   ========================================== */
+#camp-hero{
+  min-height:54vh;display:flex;align-items:center;
+  background:var(--peach);position:relative;overflow:hidden;
+}
+#camp-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 560px 480px at 92% 0%, var(--rose) 0%, transparent 65%),
+    radial-gradient(ellipse 360px 340px at 6% 100%, var(--butter) 0%, transparent 65%);
+  opacity:.58;z-index:0;
+}
+
+/* dark cinematic section for ad films */
+.cinematic-section{
+  background:var(--ink);
+  padding:88px 52px;position:relative;overflow:hidden;
+}
+.cinematic-section::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 500px 400px at 80% 15%,rgba(245,194,204,.1) 0%,transparent 68%),
+    radial-gradient(ellipse 400px 400px at 10% 80%,rgba(218,208,240,.08) 0%,transparent 68%);
+  z-index:0;
+}
+.cinematic-section .section-inner{z-index:2;position:relative}
+.cinematic-section .eyebrow{color:rgba(253,249,245,.4)}
+.cinematic-section .serif-display{color:rgba(253,249,245,.9)}
+.cinematic-section .serif-display em{color:var(--rose)}
+.cinematic-section .lead,.cinematic-section .body-copy{color:rgba(253,249,245,.6)}
+.film-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.film-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;overflow:hidden;text-decoration:none;
+  transition:background .2s,transform .2s;cursor:none;display:block;
+}
+.film-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.film-thumb{height:148px;display:flex;align-items:center;justify-content:center;position:relative;font-size:2.2rem}
+.film-info{padding:17px 20px 22px}
+.film-num{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,249,245,.35);margin-bottom:5px}
+.film-title{font-family:'DM Serif Display',Georgia,serif;font-size:1.02rem;color:rgba(253,249,245,.85);font-weight:400}
+.play-btn-sm{
+  position:absolute;bottom:10px;right:10px;
+  width:38px;height:38px;background:rgba(255,255,255,.9);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;box-shadow:var(--sh-soft);
+}
+
+/* ==========================================
+   INFLUENCER
+   ========================================== */
+#inf-hero{
+  min-height:54vh;display:flex;align-items:center;
+  background:var(--sky);position:relative;overflow:hidden;
+}
+#inf-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 580px 460px at 95% 4%,var(--lav) 0%,transparent 65%),
+    radial-gradient(ellipse 360px 340px at 4% 96%,var(--sage) 0%,transparent 65%);
+  opacity:.52;z-index:0;
+}
+.principle-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.principle-card{
+  background:rgba(255,255,255,.82);border-radius:16px;
+  padding:20px 22px;backdrop-filter:blur(8px);
+}
+.principle-card p{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-style:italic;font-size:1.02rem;line-height:1.65;color:var(--ink-soft);
+}
+.reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.reel-card{
+  background:var(--white);border-radius:18px;overflow:hidden;
+  box-shadow:var(--sh-soft);text-decoration:none;
+  transition:transform .2s,box-shadow .2s;display:block;cursor:none;
+}
+.reel-card:hover{transform:translateY(-4px);box-shadow:var(--sh-strong)}
+.reel-thumb{height:168px;display:flex;align-items:center;justify-content:center;position:relative;font-size:1.9rem}
+.reel-ig-badge{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(255,255,255,.9);border-radius:40px;
+  padding:4px 10px;font-size:.6rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+}
+.reel-body{padding:17px 19px 22px}
+.reel-label{font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mid);margin-bottom:5px}
+.reel-title{font-family:'DM Serif Display',Georgia,serif;font-size:1rem;font-weight:400;margin-bottom:7px}
+.reel-desc{font-size:.79rem;color:var(--mid);line-height:1.62}
+.ugc-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.ugc-card{
+  background:var(--white);border-radius:18px;padding:26px 26px 28px;
+  box-shadow:var(--sh-soft);text-decoration:none;color:inherit;display:block;
+  transition:transform .2s,box-shadow .2s;cursor:none;
+}
+.ugc-card:hover{transform:translateY(-4px);box-shadow:var(--sh-med)}
+.ugc-phase-label{font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px;display:block}
+.paid-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.paid-item{
+  background:var(--white);border-radius:16px;padding:18px 20px;
+  box-shadow:var(--sh-soft);display:flex;align-items:center;gap:15px;
+  text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;cursor:none;
+}
+.paid-item:hover{transform:translateY(-3px);box-shadow:var(--sh-med)}
+.paid-icon-wrap{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+
+/* ==========================================
+   BRAND ASSETS
+   ========================================== */
+#assets-hero{
+  min-height:52vh;display:flex;align-items:center;
+  background:var(--butter);position:relative;overflow:hidden;
+}
+#assets-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 520px 420px at 94% 6%,var(--peach) 0%,transparent 65%),
+    radial-gradient(ellipse 380px 340px at 5% 92%,var(--sage) 0%,transparent 65%);
+  opacity:.52;z-index:0;
+}
+.billboard-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.book-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.b2b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.b2b-item{
+  background:var(--white);border-radius:16px;padding:24px 20px;
+  box-shadow:var(--sh-soft);text-decoration:none;color:inherit;display:block;
+  transition:transform .2s,box-shadow .2s;cursor:none;
+}
+.b2b-item:hover{transform:translateY(-3px);box-shadow:var(--sh-med)}
+.b2b-icon{font-size:1.7rem;margin-bottom:10px}
+.b2b-title{font-family:'DM Serif Display',Georgia,serif;font-size:.98rem;font-weight:400;margin-bottom:5px}
+.b2b-desc{font-size:.77rem;color:var(--mid);line-height:1.62}
+
+/* ==========================================
+   EVENTS
+   ========================================== */
+#events-hero{
+  min-height:52vh;display:flex;align-items:center;
+  background:var(--sage);position:relative;overflow:hidden;
+}
+#events-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 520px 440px at 92% 4%,var(--sky) 0%,transparent 65%),
+    radial-gradient(ellipse 360px 330px at 4% 94%,var(--lav) 0%,transparent 65%);
+  opacity:.5;z-index:0;
+}
+.ev-stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:32px}
+.ev-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.ev-gallery-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pipeline-pill{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--white);border-radius:16px;padding:18px 26px;
+  box-shadow:var(--sh-med);margin-top:20px;
+}
+.pipeline-pill .pp-num{font-family:'DM Serif Display',Georgia,serif;font-size:2rem;font-weight:400}
+.pipeline-pill .pp-label{font-size:.78rem;color:var(--mid);line-height:1.4}
+
+/* ==========================================
+   DIGITAL
+   ========================================== */
+#digital-hero{
+  min-height:52vh;display:flex;align-items:center;
+  background:var(--lav);position:relative;overflow:hidden;
+}
+#digital-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 540px 440px at 92% 4%,var(--rose) 0%,transparent 65%),
+    radial-gradient(ellipse 360px 330px at 4% 94%,var(--sky) 0%,transparent 65%);
+  opacity:.42;z-index:0;
+}
+.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.lp-card{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:var(--sh-soft);transition:transform .2s,box-shadow .2s;
+}
+.lp-card:hover{transform:translateY(-4px);box-shadow:var(--sh-strong)}
+.lp-screen{
+  height:190px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;
+}
+.lp-screen span.lp-icon{font-size:2rem}
+.lp-screen span.lp-hint{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);opacity:.65}
+.lp-body{padding:20px 22px}
+.lp-body h4{font-family:'DM Serif Display',Georgia,serif;font-size:.96rem;font-weight:400;margin-bottom:5px}
+.social-feature{
+  display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center;
+}
+.social-stat-card{
+  background:var(--white);border-radius:24px;padding:44px 36px;
+  box-shadow:var(--sh-med);text-align:center;
+}
+.social-stat-card .big-num{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:5.2rem;font-weight:400;line-height:1;color:var(--ink);
+}
+.social-stat-card .big-sub{font-size:.82rem;color:var(--mid);margin-top:6px;margin-bottom:28px;line-height:1.5}
+.social-mini-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sms{background:var(--cream);border-radius:12px;padding:12px 18px;text-align:center}
+.sms .sms-n{font-family:'DM Serif Display',Georgia,serif;font-size:1.4rem}
+.sms .sms-l{font-size:.67rem;color:var(--mid)}
+
+/* ==========================================
+   ABOUT
+   ========================================== */
+#about-hero{
+  min-height:96vh;display:grid;grid-template-columns:1fr 1fr;
+  background:var(--rose);align-items:stretch;
+  position:relative;overflow:hidden;
+}
+#about-hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 580px 500px at 96% 4%,var(--lav) 0%,transparent 68%),
+    radial-gradient(ellipse 420px 380px at 4% 96%,var(--peach) 0%,transparent 65%);
+  opacity:.48;z-index:0;
+}
+.about-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px 60px 76px;z-index:2;position:relative;
+}
+.about-left .serif-display{font-size:clamp(3rem,5vw,5.4rem)}
+.about-left .serif-display em{font-style:italic;color:var(--rose-deep)}
+.about-right{padding:64px 50px 64px 0;z-index:1;position:relative}
+.painting-box{
+  background:var(--peach);border-radius:18px;margin-top:28px;
+  padding:24px 24px 28px;box-shadow:var(--sh-med);
+}
+.life-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.life-card{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:var(--sh-soft);transition:transform .2s,box-shadow .2s;
+}
+.life-card:hover{transform:translateY(-4px);box-shadow:var(--sh-strong)}
+.lc-photo{height:188px;border-radius:0}
+.lc-body{padding:22px 22px 26px}
+.lc-icon{font-size:1.4rem;margin-bottom:9px}
+.lc-title{font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;margin-bottom:8px}
+.trait-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.creds-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:38px}
+.award-row{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--white);border-radius:12px;padding:12px 16px;
+  box-shadow:var(--sh-soft);margin-bottom:10px;
+}
+.award-row .ar-ico{font-size:1.1rem}
+.award-row .ar-t{font-weight:600;font-size:.86rem;display:block;margin-bottom:2px}
+.award-row .ar-s{font-size:.73rem;color:var(--mid)}
+.cert-pill{
+  background:var(--white);border-radius:11px;padding:12px 16px;
+  box-shadow:var(--sh-soft);font-size:.84rem;font-weight:500;margin-bottom:8px;
+}
+.timeline{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.tl-row{display:flex;align-items:center;gap:11px}
+.tl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.tl-text{font-size:.82rem}.tl-date{font-size:.73rem;color:var(--mid)}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media(max-width:960px){
+  nav{padding:0 18px}.nav-links a{padding:6px 9px;font-size:.62rem}
+  .section{padding:62px 22px}
+  .cinematic-section{padding:62px 22px}
+  #home-hero,#about-hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left,.about-left{padding:96px 24px 44px}
+  .hero-right,.about-right{padding:0 22px 44px}
+  .two-col,.two-col.flip,.social-feature{grid-template-columns:1fr;gap:32px;direction:ltr}
+  .two-col.flip>*{direction:ltr}
+  .three-col,.phil-grid,.film-cards,.reel-grid,.b2b-grid,.teaser-grid,.life-cards,.trait-grid,.ev-gallery,.lp-grid{grid-template-columns:1fr}
+  .principle-cards,.ugc-duo,.paid-grid,.book-cards,.ev-gallery-2,.creds-grid,.billboard-gallery{grid-template-columns:1fr}
+  .footer-bar{flex-direction:column;gap:6px;text-align:center;padding:18px}
+}
+</style>
+</head>
+<body>
+
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav">
+  <span class="nav-logo">Palak Kothari</span>
+  <div class="nav-links">
+    <a href="#" data-page="home"       onclick="showPage('home');return false">Home</a>
+    <a href="#" data-page="campaigns"  onclick="showPage('campaigns');return false">Campaigns</a>
+    <a href="#" data-page="influencer" onclick="showPage('influencer');return false">Influencer</a>
+    <a href="#" data-page="assets"     onclick="showPage('assets');return false">Brand Assets</a>
+    <a href="#" data-page="events"     onclick="showPage('events');return false">Events</a>
+    <a href="#" data-page="digital"    onclick="showPage('digital');return false">Digital</a>
+    <a href="#" data-page="about"      onclick="showPage('about');return false">About</a>
+  </div>
+</nav>
+
+<!-- ===========================================================
+  PAGE: HOME
+=========================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="home-hero">
+    <!-- Decorative stars -->
+    <span class="star-deco" style="top:16%;left:7%;color:var(--rose-mid)">✦</span>
+    <span class="star-deco" style="bottom:22%;right:9%;font-size:1.1rem;animation-duration:12s;color:var(--lav-mid)">✧</span>
+    <span class="star-deco" style="top:44%;left:46%;font-size:.9rem;animation-duration:6s;color:var(--peach-mid)">◈</span>
+
+    <div class="hero-left">
+      <div class="eyebrow reveal">Brand &amp; Marketing Strategist · Toronto, ON</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(3.2rem,5.5vw,5.8rem);margin-bottom:26px">
+        Strategist.<br><em>Storyteller.</em><br>Doer.
+      </h1>
+      <p class="lead reveal d2" style="margin-bottom:14px">
+        7+ years in brand strategy, influencer marketing, campaign planning, and content creation — marketing that moves people, not just metrics.
+      </p>
+      <p class="body-copy reveal d3" style="max-width:500px;margin-bottom:42px">
+        I've helped ideas find their voice and brands find their audience. From GTM campaigns to brand audits, I bring a strategist's mind, a storyteller's voice, and a doer's drive to everything I touch.
+      </p>
+      <div style="display:flex;gap:13px;flex-wrap:wrap" class="reveal d4">
+        <a class="btn btn-dark" href="#" onclick="showPage('campaigns');return false">See My Work ↗</a>
+        <a class="btn btn-rose" href="#" onclick="showPage('about');return false">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-right reveal d2">
+      <div class="hero-photo-wrap">
+        <div class="photo-slot" style="width:100%;height:100%;min-height:580px;border-radius:28px;background:linear-gradient(148deg,var(--rose) 0%,var(--lav) 100%)">
+          <!-- REPLACE: <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top" alt="Palak Kothari"/> -->
+          <svg class="ps-icon" width="88" height="88" viewBox="0 0 88 88" fill="none">
+            <circle cx="44" cy="34" r="18" stroke="#7a6e64" stroke-width="2.5"/>
+            <path d="M14 80c0-16.569 13.431-30 30-30s30 13.431 30 30" stroke="#7a6e64" stroke-width="2.5"/>
+          </svg>
+          <span class="ps-label">Your photo here</span>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hb-label">Currently</div>
+        <div class="hb-val">Marketing Strategist<br>@ Clutch Technologies</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="section" id="home-philosophy">
+    <!-- bg decoration -->
+    <div class="bg-blob" style="width:480px;height:420px;top:-80px;right:-100px;background:var(--lav);opacity:.28;transform:rotate(15deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">How I Think</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(2rem,3.8vw,3.4rem);margin-bottom:8px">
+        Marketing built on<br><em>narrative, not noise.</em>
+      </h2>
+      <div class="phil-grid">
+        <div class="phil-card reveal d1" style="background:linear-gradient(148deg,#faedf0,var(--rose))">
+          <span class="phil-icon">✦</span>
+          <div class="phil-title">Narrative First</div>
+          <p class="body-copy">Every campaign starts with a human truth, not a product feature. The story comes first — the tactics follow.</p>
+        </div>
+        <div class="phil-card reveal d2" style="background:linear-gradient(148deg,#edf4fc,var(--sky))">
+          <span class="phil-icon">◈</span>
+          <div class="phil-title">Creative with Proof</div>
+          <p class="body-copy">Bold ideas backed by data. Intuition validated by results. I know when to trust the instinct and when to check the numbers.</p>
+        </div>
+        <div class="phil-card reveal d3" style="background:linear-gradient(148deg,#f0f7f0,var(--sage))">
+          <span class="phil-icon">⬡</span>
+          <div class="phil-title">Brand as a System</div>
+          <p class="body-copy">Voice, visuals, campaigns — all of it has to feel like one thing. I build the foundation that makes every touchpoint coherent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARD -->
+  <section class="section" id="home-award">
+    <div class="bg-blob" style="width:440px;height:380px;bottom:-90px;left:-70px;background:var(--peach);opacity:.45;transform:rotate(-20deg)"></div>
+    <div class="section-inner">
+      <div class="two-col">
+        <div class="reveal">
+          <div class="photo-slot" style="height:480px;border-radius:24px;background:linear-gradient(148deg,var(--peach),var(--rose));box-shadow:var(--sh-strong)">
+            <!-- REPLACE with your ET Award photo -->
+            <svg class="ps-icon" width="64" height="64" viewBox="0 0 88 88" fill="none">
+              <circle cx="44" cy="34" r="18" stroke="#7a6e64" stroke-width="2.5"/>
+              <path d="M14 80c0-16.569 13.431-30 30-30s30 13.431 30 30" stroke="#7a6e64" stroke-width="2.5"/>
+            </svg>
+            <span class="ps-label">ET Award photo here</span>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="eyebrow">Recognition</div>
+          <h2 class="serif-display" style="font-size:clamp(1.9rem,3.5vw,3.1rem);margin-bottom:4px">
+            Honoured with<br><em>The Economic Times</em><br>'Most Promising<br>Marketer 2023'
+          </h2>
+          <blockquote class="award-quote">
+            "I'm humbled by the nods my work has received — they're fuel to keep pushing for smarter, braver marketing."
+          </blockquote>
+          <div class="award-badges">
+            <div class="award-badge"><div class="ab-label">Award</div><div class="ab-val">Frost &amp; Sullivan</div></div>
+            <div class="award-badge"><div class="ab-label">Award</div><div class="ab-val">CIO Choice</div></div>
+            <div class="award-badge"><div class="ab-label">Award × 2</div><div class="ab-val">Employee of Year</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK TEASER -->
+  <section class="section" id="home-teaser">
+    <div class="bg-blob" style="width:400px;height:360px;top:-60px;left:-80px;background:var(--butter);opacity:.3;transform:rotate(25deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Selected Work</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(2rem,3.8vw,3.4rem);margin-bottom:8px">
+        Explore my <em>work.</em>
+      </h2>
+      <div class="teaser-grid">
+        <div class="teaser-card reveal d1" onclick="showPage('campaigns')">
+          <div class="tc-thumb" style="background:linear-gradient(135deg,var(--peach),var(--rose))">📣</div>
+          <div class="tc-body">
+            <div class="tc-title">Campaigns</div>
+            <p class="tc-desc">Brand films, celebrity partnerships, perception-shift campaigns — work that moved culture and metrics.</p>
+            <span class="tc-arrow">View Work →</span>
+          </div>
+        </div>
+        <div class="teaser-card reveal d2" onclick="showPage('influencer')">
+          <div class="tc-thumb" style="background:linear-gradient(135deg,var(--sky),var(--lav))">🤳</div>
+          <div class="tc-body">
+            <div class="tc-title">Influencer Marketing</div>
+            <p class="tc-desc">15+ creator partnerships built on authentic narratives — not briefs. From organic UGC to brand ambassadors.</p>
+            <span class="tc-arrow">View Work →</span>
+          </div>
+        </div>
+        <div class="teaser-card reveal d3" onclick="showPage('assets')">
+          <div class="tc-thumb" style="background:linear-gradient(135deg,var(--butter),var(--sage))">🎨</div>
+          <div class="tc-body">
+            <div class="tc-title">Brand Assets</div>
+            <p class="tc-desc">Brand books, billboards, B2B content, merchandise — the foundation every campaign is built on.</p>
+            <span class="tc-arrow">View Work →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end home -->
+
+<!-- ===========================================================
+  PAGE: CAMPAIGNS
+=========================================================== -->
+<div class="page" id="page-campaigns">
+
+  <section class="section" id="camp-hero">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Campaigns</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(2.8rem,5vw,5.2rem);max-width:740px;margin-bottom:20px">
+        Campaigns that shift<br><em>perception,</em> not just<br>awareness.
+      </h1>
+      <p class="lead reveal d2">Every campaign I lead starts with one question: what do we want people to <em>feel?</em></p>
+    </div>
+  </section>
+
+  <!-- IQ × CLUTCH -->
+  <section class="section" style="background:var(--white)">
+    <div class="bg-blob" style="width:420px;height:380px;top:-70px;right:-80px;background:var(--sky);opacity:.28;transform:rotate(10deg)"></div>
+    <div class="section-inner">
+      <div class="two-col">
+        <div class="reveal">
+          <a href="https://www.youtube.com/watch?v=qQhMF1TYSxQ" target="_blank" style="display:block">
+            <div class="media-card" style="height:420px;background:linear-gradient(148deg,var(--sky),var(--lav));gap:14px;cursor:none">
+              <div class="play-circle">▶</div>
+              <span class="yt-link">Watch on YouTube ↗</span>
+            </div>
+          </a>
+        </div>
+        <div class="reveal d2">
+          <div class="eyebrow">Celebrity Partnership · Clutch</div>
+          <h2 class="serif-display" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:16px">
+            Immanuel Quickley<br>× <em>Clutch</em>
+          </h2>
+          <p class="serif-italic" style="font-size:1.06rem;color:var(--mid);margin-bottom:18px;line-height:1.65">When brand storytelling meets pop culture.</p>
+          <p class="body-copy" style="margin-bottom:12px"><strong style="color:var(--ink)">The moment:</strong> Partnering with NBA star Immanuel Quickley was one of those pinch-me moments — the kind that reminds you exactly why you do this job. I led the campaign narrative and rollout strategy, making sure every frame echoed the core message: performance, confidence, authenticity — just like his game.</p>
+          <p class="body-copy" style="margin-bottom:22px"><strong style="color:var(--ink)">The result:</strong> Fans lit up with genuine excitement. Clutch reached an audience that doesn't think about car buying — and made them feel the brand anyway. That's what pop culture entry points do.</p>
+          <div>
+            <span class="tag t-sky">Campaign Narrative</span>
+            <span class="tag t-sky">Rollout Strategy</span>
+            <span class="tag t-sky">Creative Direction</span>
+            <span class="tag t-sky">Talent Partnership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUTCH CERTIFIED -->
+  <section class="section" style="background:var(--rose)">
+    <div class="bg-blob" style="width:380px;height:360px;bottom:-80px;left:-60px;background:var(--peach);opacity:.45;transform:rotate(-15deg)"></div>
+    <div class="section-inner">
+      <div class="two-col flip">
+        <div class="reveal">
+          <div class="media-card" style="height:420px;background:linear-gradient(148deg,var(--rose),var(--peach));gap:14px;flex-direction:column;padding:32px">
+            <div style="font-size:3.2rem;margin-bottom:10px">🏆</div>
+            <div class="serif-display" style="font-size:1.5rem">Clutch Certified</div>
+            <p class="body-copy" style="text-align:center">Campaign visual / screenshot here</p>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="eyebrow">Brand Perception Campaign · Clutch</div>
+          <h2 class="serif-display" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:16px">Clutch <em>Certified</em></h2>
+          <p class="serif-italic" style="font-size:1.02rem;color:var(--ink-soft);margin-bottom:18px;line-height:1.65">Changing what people believe — not just what they know.</p>
+          <p class="body-copy" style="margin-bottom:12px"><strong style="color:var(--ink)">The strategic problem:</strong> Customers loved that Clutch was fast and easy. But fast without quality is a ceiling. Research showed buyers trusted the process but weren't sure about the cars. Clutch Certified was built to close that gap.</p>
+          <p class="body-copy" style="margin-bottom:22px"><strong style="color:var(--ink)">The campaign:</strong> Every car inspected, reconditioned, and backed. Not just fast — worth it. I led the strategy and execution, ensuring every touchpoint reinforced the same shift: Clutch isn't just convenient, it's a brand you can trust with a big decision.</p>
+          <div style="margin-bottom:22px">
+            <span class="tag t-rose">Brand Strategy</span>
+            <span class="tag t-rose">Campaign Positioning</span>
+            <span class="tag t-rose">Messaging Architecture</span>
+            <span class="tag t-rose">Execution Lead</span>
+          </div>
+          <a href="https://www.clutch.ca/certified" target="_blank" class="btn btn-dark">View Campaign ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD FILMS — cinematic dark -->
+  <section class="cinematic-section">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Brand Films · Clutch</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(2rem,3.8vw,3.4rem);margin-bottom:14px">End-to-end.<br><em>Brief to screen.</em></h2>
+      <p class="lead reveal d2" style="margin-bottom:10px">Three high-energy brand films that turned the transactional image of buying and selling used cars into something bold, confident, and modern.</p>
+      <p class="body-copy reveal d3" style="max-width:640px;margin-bottom:8px">I worked hand-in-hand with the agency and in-house creative teams — from brief through to launch — to make sure every film hit that sweet spot: human, witty, and unmistakably Clutch. These films set the tone for how Clutch shows up today — unapologetic, distinct, built different. They're not car ads. They're brand statements.</p>
+      <div class="film-cards reveal d3">
+        <a href="https://youtube.com/watch?v=ljEJ00FWU1Q" target="_blank" class="film-card">
+          <div class="film-thumb" style="background:linear-gradient(135deg,rgba(245,194,204,.3),rgba(250,216,184,.25))">
+            <span>🎬</span>
+            <div class="play-btn-sm">▶</div>
+          </div>
+          <div class="film-info"><div class="film-num">Film 01</div><div class="film-title">Brand Film One</div></div>
+        </a>
+        <a href="https://youtube.com/watch?v=LPboLfwliAE" target="_blank" class="film-card">
+          <div class="film-thumb" style="background:linear-gradient(135deg,rgba(218,208,240,.25),rgba(188,216,240,.2))">
+            <span>🎬</span>
+            <div class="play-btn-sm">▶</div>
+          </div>
+          <div class="film-info"><div class="film-num">Film 02</div><div class="film-title">Brand Film Two</div></div>
+        </a>
+        <a href="https://youtube.com/watch?v=kQjraXajExU" target="_blank" class="film-card">
+          <div class="film-thumb" style="background:linear-gradient(135deg,rgba(250,237,184,.25),rgba(196,218,196,.2))">
+            <span>🎬</span>
+            <div class="play-btn-sm">▶</div>
+          </div>
+          <div class="film-info"><div class="film-num">Film 03</div><div class="film-title">Brand Film Three</div></div>
+        </a>
+      </div>
+      <div style="margin-top:22px" class="reveal">
+        <span class="tag t-rose">Creative Briefing</span>
+        <span class="tag t-peach">Agency Management</span>
+        <span class="tag t-butter">Messaging Lead</span>
+        <span class="tag t-sage">Launch Strategy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARE BHARAT KO ROSHAN -->
+  <section class="section" style="background:var(--sage)">
+    <div class="bg-blob" style="width:380px;height:340px;top:-60px;right:-60px;background:var(--sky);opacity:.38;transform:rotate(12deg)"></div>
+    <div class="section-inner">
+      <div class="two-col">
+        <div class="reveal">
+          <div class="media-card" style="height:380px;background:linear-gradient(148deg,var(--sage),var(--sky));gap:14px;flex-direction:column;padding:32px">
+            <div style="font-size:2.8rem">🏆</div>
+            <div class="serif-display" style="font-size:1.35rem">Frost &amp; Sullivan Award</div>
+            <p class="body-copy" style="text-align:center;margin-bottom:14px">Campaign visual here</p>
+            <div style="display:flex;gap:10px;justify-content:center">
+              <a href="https://www.linkedin.com/posts/palak-kothari-1b3a84169_karebharatkoroshan-activity-6988794766515691521-UZlq/" target="_blank" class="btn btn-dark" style="padding:8px 16px;font-size:.62rem">Year 1 ↗</a>
+              <a href="https://www.linkedin.com/posts/adani-connex_naye-saal-main-kare-bharat-ko-roshan-adaniconnex-activity-7013412123670134784-rzaw/" target="_blank" class="btn btn-outline" style="padding:8px 16px;font-size:.62rem">Year 2 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="eyebrow">Annual Brand Campaign · AdaniConneX · India</div>
+          <h2 class="serif-display" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:16px"><em>Kare Bharat Ko Roshan</em></h2>
+          <p class="serif-italic" style="font-size:1.02rem;color:var(--ink-soft);margin-bottom:18px;line-height:1.65">A campaign that ran twice — because it worked.</p>
+          <p class="body-copy" style="margin-bottom:22px">Nationally recognised, planned and executed across 2 consecutive years — managing the full campaign lifecycle from creative development to media rollout. This campaign cemented AdaniConneX's position as a brand with purpose and scale.</p>
+          <div><span class="tag t-sage">🏆 Frost &amp; Sullivan Award</span><span class="tag t-sage">Global Recognition</span><span class="tag t-sage">2-Year Campaign</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY IN THE LIFE -->
+  <section class="section" style="background:var(--lav)">
+    <div class="bg-blob" style="width:360px;height:320px;bottom:-70px;right:-60px;background:var(--rose);opacity:.32;transform:rotate(-10deg)"></div>
+    <div class="section-inner">
+      <div class="two-col flip">
+        <div class="reveal">
+          <div class="media-card" style="height:380px;background:linear-gradient(148deg,var(--lav),var(--rose));gap:14px;flex-direction:column;padding:32px">
+            <div style="font-size:2.8rem">🏆</div>
+            <div class="serif-display" style="font-size:1.35rem">CIO Choice Award</div>
+            <p class="body-copy" style="text-align:center;margin-bottom:14px">Campaign visual here</p>
+            <a href="https://www.linkedin.com/posts/adani-connex_cio-day-activity-7056469018597048320-cTzf/" target="_blank" class="btn btn-dark" style="padding:8px 18px;font-size:.62rem">View Campaign ↗</a>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="eyebrow">Customer Campaign · AdaniConneX</div>
+          <h2 class="serif-display" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:16px">Day in the Life<br>of a <em>Customer</em></h2>
+          <p class="serif-italic" style="font-size:1.02rem;color:var(--ink-soft);margin-bottom:18px;line-height:1.65">Every detail designed to feel real.</p>
+          <p class="body-copy" style="margin-bottom:22px">Led end-to-end — ideation, scripting, casting, on-set direction, post-production. I selected the actors, checked frames on set, and quality-reviewed the final cut. Every detail was designed to reflect real customer pain points and how our product solved them.</p>
+          <div><span class="tag t-lav">🏆 CIO Choice Award</span><span class="tag t-lav">↑ Brand Trust</span><span class="tag t-lav">↑ Schedule Requests</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end campaigns -->
+
+<!-- ===========================================================
+  PAGE: INFLUENCER
+=========================================================== -->
+<div class="page" id="page-influencer">
+
+  <section class="section" id="inf-hero">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Influencer Marketing</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(2.6rem,4.8vw,5rem);max-width:820px;margin-bottom:20px">
+        I don't hand over a product.<br>I <em>co-create</em> the narrative.
+      </h1>
+      <p class="lead reveal d2" style="margin-bottom:32px">15+ creator partnerships led at Clutch. From organic-first storytelling to paid education — every partnership has a strategy behind it.</p>
+      <div class="principle-cards reveal d3">
+        <div class="principle-card"><p>"The brand should show up in the moment — never steal it."</p></div>
+        <div class="principle-card"><p>"The best UGC already exists. Spot it. Amplify it. Build on it."</p></div>
+        <div class="principle-card"><p>"Match the creator to the message, not just the follower count."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABBAS WAHAB -->
+  <section class="section" style="background:var(--white)">
+    <div class="bg-blob" style="width:400px;height:360px;top:-60px;right:-80px;background:var(--peach);opacity:.28;transform:rotate(15deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Pillar 01 · Organic-First Storytelling</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">
+        Abbas Wahab — Clutch's first-ever<br>influencer partnership — <em>and still going.</em>
+      </h2>
+      <p class="lead reveal d2" style="font-size:.94rem;margin-bottom:10px">The brand subtly steps into the moment — never the hero, just the enabler.</p>
+      <p class="body-copy reveal d3" style="max-width:660px;margin-bottom:36px">I identified Abbas, built the full narrative arc, crafted scripts and captions, and ensured the vision was clear. The goal: let the product sneak into everyday moments, making it part of the story, not the story itself. Abbas is now a brand ambassador.</p>
+      <div class="reel-grid">
+        <a href="https://www.instagram.com/reel/C8H8L9-AeJD/" target="_blank" class="reel-card reveal d1">
+          <div class="reel-thumb" style="background:linear-gradient(148deg,var(--peach),var(--rose))">
+            <span>📱</span><div class="reel-ig-badge">Instagram ↗</div>
+          </div>
+          <div class="reel-body">
+            <div class="reel-label">Campaign 1 · The First</div>
+            <div class="reel-title">The First</div>
+            <p class="reel-desc">First-ever Clutch influencer collab. Organic, funny, story-driven. Set the template for everything after.</p>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/reel/DVwTjKDkVe3/" target="_blank" class="reel-card reveal d2">
+          <div class="reel-thumb" style="background:linear-gradient(148deg,var(--lav),var(--sky))">
+            <span>📱</span><div class="reel-ig-badge">Instagram ↗</div>
+          </div>
+          <div class="reel-body">
+            <div class="reel-label">Campaign 2 · The Deepening</div>
+            <div class="reel-title">The Deepening</div>
+            <p class="reel-desc">Built on established trust, pushed the narrative further. Brand presence deepened, never front and centre.</p>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/reel/DQpIjILEaQV/" target="_blank" class="reel-card reveal d3">
+          <div class="reel-thumb" style="background:linear-gradient(148deg,var(--butter),var(--peach-mid))">
+            <span>⭐</span><div class="reel-ig-badge">Instagram ↗</div>
+          </div>
+          <div class="reel-body">
+            <div class="reel-label">Campaign 3 · The Ambassador</div>
+            <div class="reel-title">The Ambassador</div>
+            <p class="reel-desc">Continuous partnership. Abbas is now a recognisable Clutch voice — the relationship has become a brand asset.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLACK BARBIE -->
+  <section class="section" style="background:var(--rose)">
+    <div class="bg-blob" style="width:360px;height:340px;bottom:-80px;right:-50px;background:var(--butter);opacity:.42;transform:rotate(8deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Pillar 02 · UGC Amplification</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px;max-width:560px">
+        She made the content.<br>I made it a <em>campaign.</em>
+      </h2>
+      <p class="body-copy reveal d2" style="max-width:660px;margin-bottom:8px">Black Barbie bought a car from Clutch and made a video about it — completely organically. I recognised the value, secured amplification, and turned a customer moment into a brand asset. Then I brought her back.</p>
+      <div class="ugc-duo reveal d3">
+        <a href="https://www.instagram.com/reel/DLP0h3gMYXg/" target="_blank" class="ugc-card">
+          <span class="ugc-phase-label" style="color:var(--rose-deep)">Phase 1 · Earned &amp; Amplified</span>
+          <div class="serif-display" style="font-size:1.1rem;margin-bottom:8px">Real customer, real reaction.</div>
+          <p class="body-copy" style="margin-bottom:10px">She posted. I spotted it. Secured rights, amplified reach. Zero scripted feel — this is what authentic looks like.</p>
+          <span style="font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)">Watch on Instagram ↗</span>
+        </a>
+        <a href="https://www.instagram.com/reel/DTBWnKSEvPh/" target="_blank" class="ugc-card">
+          <span class="ugc-phase-label" style="color:var(--lav-mid)">Phase 2 · Commissioned</span>
+          <div class="serif-display" style="font-size:1.1rem;margin-bottom:8px">BTS: The Inspection Process.</div>
+          <p class="body-copy" style="margin-bottom:10px">Leveraged established trust to go deeper — exclusive BTS of Clutch's car inspection, answering the exact question buyers have: is the quality actually there?</p>
+          <span style="font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)">Watch on Instagram ↗</span>
+        </a>
+      </div>
+      <p class="serif-italic reveal" style="font-size:1rem;color:var(--ink-soft);margin:22px 0 26px">One organic post became a two-part content arc that served both buyer trust and brand credibility.</p>
+      <h3 class="serif-display reveal" style="font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:16px">The best content was already happening.<br>I just had to see it.</h3>
+      <div class="ugc-duo reveal d2" style="margin-top:0">
+        <a href="https://www.instagram.com/reel/DUyjJ-9kYLB/" target="_blank" class="ugc-card">
+          <span class="ugc-phase-label" style="color:var(--sage-mid)">The Employee Creator</span>
+          <p class="body-copy" style="margin-bottom:10px">A Clutch sales employee with a creator following had a natural production day. I coordinated amplification — authentic insider content, no agency price tag, all credibility.</p>
+          <span style="font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)">Watch ↗</span>
+        </a>
+        <a href="https://www.instagram.com/reel/DYHtqUJROEf/" target="_blank" class="ugc-card">
+          <span class="ugc-phase-label" style="color:var(--butter-mid)">The Seller UGC</span>
+          <p class="body-copy" style="margin-bottom:10px">An influencer sold their car to Clutch and posted organically. I spotted it, amplified it. Zero production cost. 100% authentic seller-side perspective that builds trust where it's needed.</p>
+          <span style="font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)">Watch ↗</span>
+        </a>
+      </div>
+      <p class="body-copy reveal" style="font-style:italic;margin-top:14px">These weren't commissions. They were moments I recognised, moved on, and made count.</p>
+    </div>
+  </section>
+
+  <!-- PAID PARTNERSHIPS -->
+  <section class="section" style="background:var(--lav)">
+    <div class="bg-blob" style="width:360px;height:320px;top:-60px;right:-60px;background:var(--sky);opacity:.35;transform:rotate(10deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Pillar 03 · Paid Partnerships</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">When transparency<br>is the <em>strategy.</em></h2>
+      <p class="lead reveal d2" style="font-size:.94rem;margin-bottom:8px">Not every partnership needs to hide the deal. For audiences who want to understand how Clutch works, I matched creators to clear, credible, informational content.</p>
+      <div class="paid-grid reveal d3">
+        <a href="https://www.instagram.com/reel/DXztZI0hAnK/" target="_blank" class="paid-item">
+          <div class="paid-icon-wrap" style="background:var(--lav)">📱</div>
+          <div><div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px">Paid Partnership 01</div><div style="font-size:.88rem;font-weight:500">How Clutch Works — Process Walkthrough</div></div>
+        </a>
+        <a href="https://www.instagram.com/reel/DYVFEmKC0Ki/" target="_blank" class="paid-item">
+          <div class="paid-icon-wrap" style="background:var(--peach)">📱</div>
+          <div><div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px">Paid Partnership 02</div><div style="font-size:.88rem;font-weight:500">Creator Collab — Brand Education</div></div>
+        </a>
+        <a href="https://www.instagram.com/reel/DV3b4dJANvy/" target="_blank" class="paid-item">
+          <div class="paid-icon-wrap" style="background:var(--butter)">📱</div>
+          <div><div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px">Paid Partnership 03</div><div style="font-size:.88rem;font-weight:500">Informational — Buying Process</div></div>
+        </a>
+        <a href="https://www.instagram.com/reel/DYlHMQ6u_Fs/" target="_blank" class="paid-item">
+          <div class="paid-icon-wrap" style="background:var(--sage)">📱</div>
+          <div><div style="font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px">Paid Partnership 04</div><div style="font-size:.88rem;font-weight:500">Creator Partnership — Trust Building</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end influencer -->
+
+<!-- ===========================================================
+  PAGE: BRAND ASSETS
+=========================================================== -->
+<div class="page" id="page-assets">
+
+  <section class="section" id="assets-hero">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Brand Assets</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(2.8rem,5vw,5.2rem);max-width:700px;margin-bottom:20px">
+        The work that holds<br><em>everything</em><br>together.
+      </h1>
+      <p class="lead reveal d2">Brand guidelines. Campaign collateral. Merchandise. Outdoor. The foundation every campaign is built on.</p>
+    </div>
+  </section>
+
+  <!-- BILLBOARDS -->
+  <section class="section" style="background:var(--white)">
+    <div class="bg-blob" style="width:400px;height:360px;top:-60px;right:-80px;background:var(--butter);opacity:.28;transform:rotate(12deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Billboards &amp; OOH</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">Taking the brand <em>outside.</em></h2>
+      <p class="body-copy reveal d2" style="max-width:580px;margin-bottom:30px">From brief to placement — creative production and final rollout for outdoor campaigns. Making sure the brand looks as strong at 60mph as it does on a phone screen.</p>
+      <div class="billboard-gallery reveal d3">
+        <div class="photo-slot" style="height:270px;border-radius:18px;background:linear-gradient(148deg,var(--peach),var(--butter))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="4" y="10" width="40" height="24" rx="3" stroke="#7a6e64" stroke-width="2"/><path d="M19 34v8M29 34v8M13 42h22" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Billboard photo 1</span>
+        </div>
+        <div class="photo-slot" style="height:270px;border-radius:18px;background:linear-gradient(148deg,var(--sage),var(--sky))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="4" y="10" width="40" height="24" rx="3" stroke="#7a6e64" stroke-width="2"/><path d="M19 34v8M29 34v8M13 42h22" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Billboard photo 2</span>
+        </div>
+        <div class="photo-slot" style="height:270px;border-radius:18px;background:linear-gradient(148deg,var(--rose),var(--lav))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="4" y="10" width="40" height="24" rx="3" stroke="#7a6e64" stroke-width="2"/><path d="M19 34v8M29 34v8M13 42h22" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Billboard photo 3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND BOOKS + SWAG -->
+  <section class="section" style="background:var(--peach)">
+    <div class="bg-blob" style="width:360px;height:320px;bottom:-70px;left:-60px;background:var(--rose);opacity:.38;transform:rotate(-18deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Brand Guidelines + Swag</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:30px">The foundation<br><em>everything runs on.</em></h2>
+      <div class="book-cards">
+        <div class="card reveal d1">
+          <div class="card-top-bar" style="background:linear-gradient(90deg,var(--rose),var(--lav))"></div>
+          <div style="font-size:2.1rem;margin-bottom:16px">📖</div>
+          <div class="eyebrow" style="margin-bottom:10px">Brand Guidelines</div>
+          <h3 class="serif-display" style="font-size:1.25rem;margin-bottom:10px">Clutch Brand Book</h3>
+          <p class="body-copy">Built Clutch's complete brand guidelines — visual identity, tone of voice, usage rules, and asset systems. The document that makes every campaign coherent.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="card-top-bar" style="background:linear-gradient(90deg,var(--sage),var(--sky))"></div>
+          <div style="font-size:2.1rem;margin-bottom:16px">📖</div>
+          <div class="eyebrow" style="margin-bottom:10px">Brand Guidelines</div>
+          <h3 class="serif-display" style="font-size:1.25rem;margin-bottom:10px">AdaniConneX Brand Book</h3>
+          <p class="body-copy">Led full repositioning — new mission, vision, values, and USPs. Resulted in 40% increase in brand alignment across departments, supported by regular brand training.</p>
+        </div>
+      </div>
+      <div class="card reveal" style="display:flex;align-items:center;gap:26px;padding:28px 30px">
+        <div style="font-size:2.5rem;flex-shrink:0">🎁</div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:7px">Merchandise &amp; Swag Program · Clutch</div>
+          <h3 class="serif-display" style="font-size:1.2rem;margin-bottom:8px">Brand Visibility, Physically.</h3>
+          <p class="body-copy">Managed end-to-end swag and merchandise program — from requests through production to final delivery, for internal teams and external audiences. Every piece an extension of the brand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B CONTENT SUITE -->
+  <section class="section" style="background:var(--sage)">
+    <div class="bg-blob" style="width:360px;height:320px;top:-60px;right:-60px;background:var(--lav);opacity:.32;transform:rotate(10deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">B2B Content Suite · AdaniConneX</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">Collateral that earns <em>credibility.</em></h2>
+      <p class="body-copy reveal d2" style="max-width:580px;margin-bottom:8px">Built to drive credibility in a technically sophisticated, high-consideration purchase environment.</p>
+      <div class="b2b-grid reveal d3">
+        <div class="b2b-item"><div class="b2b-icon">📘</div><div class="b2b-title">eBooks</div><p class="b2b-desc">Thought leadership designed to educate and build trust with technical buyers.</p></div>
+        <div class="b2b-item"><div class="b2b-icon">📄</div><div class="b2b-title">Corporate Brochure</div><p class="b2b-desc">Brand-consistent sales enablement for enterprise prospects.</p></div>
+        <div class="b2b-item"><div class="b2b-icon">📊</div><div class="b2b-title">Case Studies</div><p class="b2b-desc">Customer success stories built to convert at the bottom of the funnel.</p></div>
+        <div class="b2b-item"><div class="b2b-icon">📋</div><div class="b2b-title">White Papers</div><p class="b2b-desc">Deep-dive research and analysis for CIO and CTO-level audiences.</p></div>
+        <div class="b2b-item"><div class="b2b-icon">✍️</div><div class="b2b-title">Blogs &amp; Articles</div><p class="b2b-desc">SEO-optimised content to build organic reach and brand authority.</p></div>
+        <div class="b2b-item"><div class="b2b-icon">🖼️</div><div class="b2b-title">Pitch Decks &amp; Signatures</div><p class="b2b-desc">Consistent brand presence at every client touchpoint.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end assets -->
+
+<!-- ===========================================================
+  PAGE: EVENTS
+=========================================================== -->
+<div class="page" id="page-events">
+
+  <section class="section" id="events-hero">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Events</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(2.8rem,5vw,5.2rem);max-width:760px;margin-bottom:20px">
+        Experiences that don't end<br>when the <em>lights go off.</em>
+      </h1>
+      <p class="lead reveal d2" style="margin-bottom:30px">15+ events. $250K+ in revenue pipeline. Every detail — from the invite to the follow-up — is a brand moment.</p>
+      <div class="ev-stats reveal d3">
+        <div><div class="stat-big">15+</div><div class="stat-label">Events led</div></div>
+        <div><div class="stat-big">$250K+</div><div class="stat-label">Revenue pipeline<br>generated</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUTCH LAUNCHES -->
+  <section class="section" style="background:var(--white)">
+    <div class="bg-blob" style="width:380px;height:340px;top:-60px;right:-70px;background:var(--butter);opacity:.3;transform:rotate(14deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Facility Launches · Clutch</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">When a new location is<br>a <em>brand moment.</em></h2>
+      <p class="body-copy reveal d2" style="max-width:600px;margin-bottom:30px">Led Wolfedale Mississauga and Vancouver facility launches — overseeing interior brand integration, on-site experience, and event logistics. Every element of the physical space was a brand statement.</p>
+      <div class="ev-gallery reveal d3">
+        <div class="photo-slot" style="height:250px;border-radius:18px;background:linear-gradient(148deg,var(--sky),var(--lav))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="26" rx="3" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Event photo</span>
+        </div>
+        <div class="photo-slot" style="height:250px;border-radius:18px;background:linear-gradient(148deg,var(--peach),var(--butter))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="26" rx="3" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Event photo</span>
+        </div>
+        <div class="photo-slot" style="height:250px;border-radius:18px;background:linear-gradient(148deg,var(--sage),var(--sky))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="26" rx="3" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Event photo</span>
+        </div>
+      </div>
+      <div style="margin-top:22px" class="reveal">
+        <span class="tag t-sky">Facility Launch</span>
+        <span class="tag t-butter">Brand Integration</span>
+        <span class="tag t-sage">Event Logistics</span>
+        <span class="tag t-lav">On-site Experience</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADANICONNEX EVENTS -->
+  <section class="section" style="background:var(--lav)">
+    <div class="bg-blob" style="width:360px;height:320px;bottom:-70px;right:-60px;background:var(--rose);opacity:.3;transform:rotate(-10deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Customer Events · AdaniConneX</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">15+ events.<br><em>One goal.</em></h2>
+      <p class="body-copy reveal d2" style="max-width:600px;margin-bottom:30px">Led 15+ customer events, product launches, and webinars. Built and executed pre/during/post strategy — email, social, vendor management, sponsorship negotiation. Every event a pipeline moment.</p>
+      <div class="ev-gallery-2 reveal d3">
+        <div class="photo-slot" style="height:280px;border-radius:18px;background:linear-gradient(148deg,var(--lav),var(--rose))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="26" rx="3" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Event photo</span>
+        </div>
+        <div class="photo-slot" style="height:280px;border-radius:18px;background:linear-gradient(148deg,var(--butter),var(--peach))">
+          <svg class="ps-icon" width="42" height="42" viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="26" rx="3" stroke="#7a6e64" stroke-width="2"/></svg>
+          <span class="ps-label">Event photo</span>
+        </div>
+      </div>
+      <div class="pipeline-pill reveal">
+        <div style="font-size:1.9rem">💰</div>
+        <div>
+          <div class="pp-num">$250K+</div>
+          <div class="pp-label">injected into the sales pipeline<br>through events</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end events -->
+
+<!-- ===========================================================
+  PAGE: DIGITAL
+=========================================================== -->
+<div class="page" id="page-digital">
+
+  <section class="section" id="digital-hero">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Web &amp; Digital</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(2.8rem,5vw,5.2rem);max-width:720px;margin-bottom:20px">
+        Digital that performs<br>as good as it <em>looks.</em>
+      </h1>
+      <p class="lead reveal d2">From landing pages to social communities — I approach digital with a clear message, strong visuals, and a relentless eye on what's actually working.</p>
+    </div>
+  </section>
+
+  <!-- LANDING PAGES -->
+  <section class="section" style="background:var(--white)">
+    <div class="bg-blob" style="width:380px;height:340px;top:-60px;right:-70px;background:var(--lav);opacity:.28;transform:rotate(12deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Landing Pages</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">Built, launched,<br>and <em>optimised.</em></h2>
+      <p class="body-copy reveal d2" style="max-width:600px;margin-bottom:32px">Managed end-to-end landing page launches — reviewed staging, ensured brand/copy alignment, collaborated with designers and devs, then used heatmaps and analytics to optimise post-launch.</p>
+      <div class="lp-grid reveal d3">
+        <div class="lp-card">
+          <div class="lp-screen" style="background:linear-gradient(148deg,var(--sky),var(--lav))">
+            <span class="lp-icon">🖥️</span>
+            <span class="lp-hint">Screen recording here</span>
+          </div>
+          <div class="lp-body"><h4>Landing Page 01</h4><p class="body-copy" style="font-size:.77rem">Add your description here</p></div>
+        </div>
+        <div class="lp-card">
+          <div class="lp-screen" style="background:linear-gradient(148deg,var(--peach),var(--rose))">
+            <span class="lp-icon">🖥️</span>
+            <span class="lp-hint">Screen recording here</span>
+          </div>
+          <div class="lp-body"><h4>Landing Page 02</h4><p class="body-copy" style="font-size:.77rem">Add your description here</p></div>
+        </div>
+        <div class="lp-card">
+          <div class="lp-screen" style="background:linear-gradient(148deg,var(--butter),var(--sage))">
+            <span class="lp-icon">🖥️</span>
+            <span class="lp-hint">Screen recording here</span>
+          </div>
+          <div class="lp-body"><h4>Landing Page 03</h4><p class="body-copy" style="font-size:.77rem">Add your description here</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA -->
+  <section class="section" style="background:var(--sage)">
+    <div class="bg-blob" style="width:360px;height:320px;bottom:-70px;right:-60px;background:var(--butter);opacity:.4;transform:rotate(-8deg)"></div>
+    <div class="section-inner">
+      <div class="social-feature">
+        <div class="reveal">
+          <div class="eyebrow">Social Media</div>
+          <h2 class="serif-display" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:18px">Community built<br><em>from zero.</em></h2>
+          <p class="body-copy" style="margin-bottom:22px">Led social media channels, monitored conversations with social listening tools, tracked and reported performance metrics. Built an engaged community that became a brand asset.</p>
+          <div>
+            <span class="tag t-sage">Social Listening</span>
+            <span class="tag t-sage">Community Building</span>
+            <span class="tag t-sage">Performance Analytics</span>
+            <span class="tag t-butter">Content Strategy</span>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="social-stat-card">
+            <div class="big-num">75K+</div>
+            <div class="big-sub">social community<br>built from zero</div>
+            <div class="social-mini-stats">
+              <div class="sms"><div class="sms-n">20%</div><div class="sms-l">↑ Email open rate</div></div>
+              <div class="sms"><div class="sms-n">40%</div><div class="sms-l">↑ Brand alignment</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end digital -->
+
+<!-- ===========================================================
+  PAGE: ABOUT
+=========================================================== -->
+<div class="page" id="page-about">
+
+  <!-- ABOUT HERO -->
+  <section id="about-hero">
+    <span class="star-deco" style="top:20%;left:5%;color:var(--lav-mid)">✦</span>
+    <span class="star-deco" style="bottom:26%;right:52%;font-size:1.1rem;animation-duration:10s;color:var(--butter-mid)">✧</span>
+    <div class="about-left">
+      <div class="eyebrow reveal">About Me</div>
+      <h1 class="serif-display reveal d1" style="font-size:clamp(3.2rem,5.5vw,5.8rem);margin-bottom:18px">Meet<br><em>Palak.</em></h1>
+      <p class="serif-italic reveal d2" style="font-size:1.25rem;color:var(--ink-soft);margin-bottom:20px;line-height:1.65">Brand marketer by profession. Painter, hiker, yogi, and book-hoarder by passion.</p>
+      <p class="body-copy reveal d3" style="max-width:430px;margin-bottom:28px">By day, I test customer hooks that land. By night, I bring that same creative energy to a blank canvas — yes, I paint too. Whether it's a brand voice or a brushstroke, I bring a twist of creativity to everything I touch.</p>
+      <div class="painting-box reveal d4">
+        <div class="eyebrow" style="margin-bottom:9px">The Creative Side</div>
+        <p class="body-copy" style="margin-bottom:14px">When I'm not building brand strategies, I'm at a canvas. Painting taught me what no marketing course did — how to look at something blank and see possibility.</p>
+        <div class="photo-slot" style="height:150px;border-radius:14px;background:linear-gradient(148deg,var(--peach),var(--rose))">
+          <span class="ps-label">Painting photo here</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal d2">
+      <div style="height:100%;border-radius:24px;overflow:hidden;box-shadow:var(--sh-strong)">
+        <div class="photo-slot" style="width:100%;height:100%;min-height:560px;border-radius:24px;background:linear-gradient(148deg,var(--rose),var(--peach))">
+          <!-- REPLACE with your candid photo -->
+          <svg class="ps-icon" width="88" height="88" viewBox="0 0 88 88" fill="none">
+            <circle cx="44" cy="34" r="18" stroke="#7a6e64" stroke-width="2.5"/>
+            <path d="M14 80c0-16.569 13.431-30 30-30s30 13.431 30 30" stroke="#7a6e64" stroke-width="2.5"/>
+          </svg>
+          <span class="ps-label">Your candid photo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFE OUTSIDE -->
+  <section class="section" style="background:var(--white)">
+    <div class="bg-blob" style="width:400px;height:360px;top:-60px;right:-80px;background:var(--butter);opacity:.28;transform:rotate(14deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Beyond the Brief</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:38px">Life outside <em>the office.</em></h2>
+      <div class="life-cards">
+        <div class="life-card reveal d1">
+          <div class="lc-photo photo-slot" style="background:linear-gradient(148deg,var(--sage),var(--sky))">
+            <span class="ps-label">Hiking photo</span>
+          </div>
+          <div class="lc-body">
+            <div class="lc-icon">🥾</div>
+            <div class="lc-title">The Hiker</div>
+            <p class="body-copy">My adventures are wild and my views are earned. If there's a hike that promises a killer sunrise or a postcard-worthy sunset, I'm lacing up my boots. Nature is where I reset, reflect, and occasionally panic over phone battery.</p>
+          </div>
+        </div>
+        <div class="life-card reveal d2">
+          <div class="lc-photo photo-slot" style="background:linear-gradient(148deg,var(--lav),var(--rose))">
+            <span class="ps-label">Yoga photo</span>
+          </div>
+          <div class="lc-body">
+            <div class="lc-icon">🧘</div>
+            <div class="lc-title">The Yogi</div>
+            <p class="body-copy">Yes, I can do 15 surya namaskars in a row. And yes, I still think about chocolate cake mid-meditation. Life is all about balance, right?</p>
+          </div>
+        </div>
+        <div class="life-card reveal d3">
+          <div class="lc-photo photo-slot" style="background:linear-gradient(148deg,var(--peach),var(--butter))">
+            <span class="ps-label">Reading photo</span>
+          </div>
+          <div class="lc-body">
+            <div class="lc-icon">📚</div>
+            <div class="lc-title">The Reader</div>
+            <p class="body-copy">Books are my happy place. From psychology to poetry, I collect words the way some people collect shoes. Stories that challenge me, words that stick.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="section" style="background:var(--butter)">
+    <div class="bg-blob" style="width:360px;height:320px;bottom:-60px;right:-60px;background:var(--rose);opacity:.34;transform:rotate(-12deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">How I Work</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:14px">Planning is my <em>love language.</em></h2>
+      <p class="body-copy reveal d2" style="max-width:600px;margin-bottom:8px">I'm a die-hard believer that "well begun is half done" — which is why I bring structure to creative chaos and timelines to wild ideas. If you're looking for someone who blends creativity with clarity, can pitch bold ideas and execute them just as fearlessly — I'm your person.</p>
+      <div class="trait-grid reveal d3">
+        <div class="card" style="background:var(--white)">
+          <div style="font-size:1.8rem;margin-bottom:14px">🌀</div>
+          <h4 class="serif-display" style="font-size:1.1rem;margin-bottom:9px">Structure meets chaos</h4>
+          <p class="body-copy">I bring timelines to wild ideas and clarity to ambiguous briefs. Creative chaos is only useful when it goes somewhere.</p>
+        </div>
+        <div class="card" style="background:var(--white)">
+          <div style="font-size:1.8rem;margin-bottom:14px">⚡</div>
+          <h4 class="serif-display" style="font-size:1.1rem;margin-bottom:9px">Creative with purpose</h4>
+          <p class="body-copy">Bold ideas, executed fearlessly. I don't just ideate — I follow through, all the way to launch day.</p>
+        </div>
+        <div class="card" style="background:var(--white)">
+          <div style="font-size:1.8rem;margin-bottom:14px">🔍</div>
+          <h4 class="serif-display" style="font-size:1.1rem;margin-bottom:9px">Genuinely curious</h4>
+          <p class="body-copy">Always learning. New formats, new markets, new authors. Curiosity is the professional skill nobody lists on their résumé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="section" style="background:var(--rose)">
+    <div class="bg-blob" style="width:360px;height:320px;top:-60px;left:-60px;background:var(--peach);opacity:.42;transform:rotate(20deg)"></div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Credentials</div>
+      <h2 class="serif-display reveal d1" style="font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:36px">Awards &amp;<br><em>certifications.</em></h2>
+      <div class="creds-grid">
+        <div class="reveal d1">
+          <h3 class="serif-display" style="font-size:1.2rem;margin-bottom:18px">Awards</h3>
+          <div class="award-row"><span class="ar-ico">🏆</span><div><span class="ar-t">ET Most Promising Marketer 2023</span><span class="ar-s">The Economic Times</span></div></div>
+          <div class="award-row"><span class="ar-ico">🏆</span><div><span class="ar-t">Frost &amp; Sullivan Award</span><span class="ar-s">Annual Brand Campaign · AdaniConneX</span></div></div>
+          <div class="award-row"><span class="ar-ico">🏆</span><div><span class="ar-t">CIO Choice Award</span><span class="ar-s">Day in the Life Campaign</span></div></div>
+          <div class="award-row"><span class="ar-ico">⭐</span><div><span class="ar-t">Employee of the Year × 2</span><span class="ar-s">AdaniConneX · 2021 &amp; 2022</span></div></div>
+        </div>
+        <div class="reveal d2">
+          <h3 class="serif-display" style="font-size:1.2rem;margin-bottom:18px">Certifications</h3>
+          <div class="cert-pill">📜 Yale University — Connected Leadership</div>
+          <div class="cert-pill">📜 University of London — Manager's Toolkit</div>
+          <div class="cert-pill">📜 HubSpot Digital Marketing Certification</div>
+          <div class="cert-pill">📜 Google Analytics Certification</div>
+          <h4 style="font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin:24px 0 12px">Career Timeline</h4>
+          <div class="timeline">
+            <div class="tl-row"><div class="tl-dot" style="background:var(--peach-mid)"></div><div class="tl-text"><strong>Marketing Strategist</strong> · Clutch Technologies <span class="tl-date">2024–Present</span></div></div>
+            <div class="tl-row"><div class="tl-dot" style="background:var(--lav-mid)"></div><div class="tl-text"><strong>Associate Marketing Manager</strong> · AdaniConneX <span class="tl-date">2022–2023</span></div></div>
+            <div class="tl-row"><div class="tl-dot" style="background:var(--sage-mid)"></div><div class="tl-text"><strong>Deputy Marketing Manager</strong> · AdaniConneX <span class="tl-date">2021–2022</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- end about -->
+
+<!-- ============================================================
+  FOOTER TEMPLATE (injected into every page)
+============================================================ -->
+<template id="footer-template">
+  <div class="footer-cta">
+    <div class="footer-cta-inner">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:14px">Let's Connect</div>
+      <h2 class="big-heading">Let's build<br><em>brands</em> together.</h2>
+      <p class="lead" style="margin:0 auto 0;text-align:center;font-size:.96rem">Open to new opportunities, collaborations, and conversations about brand and marketing strategy.</p>
+      <div class="footer-buttons">
+        <a href="mailto:palakkothari2410@gmail.com" class="btn btn-dark">Email Me ✉</a>
+        <a href="https://www.linkedin.com/in/palak-kothari-1b3a84169/" target="_blank" class="btn btn-rose">LinkedIn ↗</a>
+      </div>
+      <p class="footer-contact">palakkothari2410@gmail.com &nbsp;·&nbsp; +1 (437) 799-6053 &nbsp;·&nbsp; Toronto, ON</p>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <p>© 2025 Palak Kothari. All rights reserved.</p>
+    <p><a href="#">LinkedIn</a> &nbsp;·&nbsp; <a href="#">Email</a> &nbsp;·&nbsp; Toronto, ON</p>
+  </div>
+</template>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────────
+const dot = document.getElementById('dot');
+const ring = document.getElementById('ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
+});
+function animRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.addEventListener('mouseover', e => {
+  document.body.classList.toggle('hovering', !!e.target.closest('a,button,[onclick]'));
+});
+
+// ── NAV SCROLL ───────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── INJECT FOOTERS ───────────────────────────────────────────
+const ftpl = document.getElementById('footer-template');
+document.querySelectorAll('.footer-slot').forEach(slot => {
+  slot.replaceWith(ftpl.content.cloneNode(true));
+});
+
+// ── PAGE ROUTER ──────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+  const navLink = document.querySelector('.nav-links a[data-page="' + id + '"]');
+  if (navLink) navLink.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  setTimeout(initReveal, 80);
+  return false;
+}
+
+// ── SCROLL REVEAL ────────────────────────────────────────────
+function initReveal() {
+  const activePage = document.querySelector('.page.active');
+  if (!activePage) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.07 });
+  activePage.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+document.querySelector('.nav-links a[data-page="home"]').classList.add('active');
+// Staggered entrance for hero
+setTimeout(() => {
+  const homeRevs = document.querySelectorAll('#page-home .reveal');
+  homeRevs.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 90));
+  initReveal();
+}, 100);
+</script>
+</body>
+</html>
